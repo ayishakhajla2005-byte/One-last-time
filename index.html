@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>One Last Time Party</title>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&display=swap');
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        color: #d4af37;
+        font-family: "Cinzel", serif;
+        text-align: center;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        border: 2px solid #d4af37;
+        border-radius: 20px;
+        padding: 40px;
+        width: 80%;
+        max-width: 500px;
+        background: rgba(0,0,0,0.7);
+        box-shadow: 0 0 20px #d4af37;
+        animation: fadeIn 2s ease;
+    }
+
+    h1 {
+        font-family: "Great Vibes", cursive;
+        font-size: 42px;
+        color: #d4af37;
+        text-shadow: 0 0 10px rgba(212,175,55,0.8);
+        margin-bottom: 40px;
+    }
+
+    .yes-button {
+        padding: 12px 30px;
+        font-size: 20px;
+        border: 2px solid #d4af37;
+        background: transparent;
+        color: #d4af37;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .yes-button:hover {
+        background: #d4af37;
+        color: black;
+        box-shadow: 0 0 20px #d4af37;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    /* GOLD DUST PARTICLES */
+    .particle {
+        position: fixed;
+        bottom: -10px;
+        color: #d4af37;
+        opacity: 0.8;
+        font-size: 8px;
+        animation: rise 5s linear infinite;
+    }
+
+    @keyframes rise {
+        0% {transform: translateY(0); opacity: 0.6;}
+        100% {transform: translateY(-120vh); opacity: 0;}
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will You Join<br>the One Last Time Party?</h1>
+
+    <button class="yes-button" onclick="yesAnswer()">Yes</button>
+</div>
+
+<script>
+function yesAnswer() {
+    alert("Wonderful! Your presence will make it unforgettable. ✨");
+}
+
+// gold dust effect
+setInterval(() => {
+    let p = document.createElement("div");
+    p.classList.add("particle");
+    p.innerHTML = "•";
+    p.style.left = Math.random() * window.innerWidth + "px";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 5000);
+}, 200);
+</script>
+
+</body>
+</html>
